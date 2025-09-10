@@ -35,10 +35,12 @@ const App: React.FC = () => {
     }
   };
 
+  const { resetForm } = useSignupStore();
+
   const handleSubmit = () => {
     if (validateStep(currentStep)) {
-      alert('Signup completed successfully!');
       console.log('Final form data:', formData);
+      resetForm();
     }
   };
 

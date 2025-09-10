@@ -21,6 +21,8 @@ const FormNavigation: React.FC<FormNavigationProps> = ({
     
     if (isLastStep) {
       onSubmit();
+      alert('Form submitted successfully!');
+      navigate('/');
       return;
     }
 
