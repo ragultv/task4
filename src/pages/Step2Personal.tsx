@@ -30,17 +30,19 @@ const Step2Personal: React.FC = () => {
           placeholder="Enter your phone number"
           className="w-full p-3 border border-gray-300 rounded-md "
         />
+        {errors.phoneNumber && <p className="text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
       </div>
 
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">Date of Birth</label>
         <input
-          type="text"
+          type="date"
           value={formData.dateOfBirth}
           onChange={(e) => updateFormData('dateOfBirth', e.target.value)}
-          placeholder="MM/DD/YYYY"
+          placeholder="YYYY-MM-DD"
           className="w-full p-3 border border-gray-300 rounded-md "
         />
+        {errors.dateOfBirth && <p className="text-red-500 text-sm mt-1">{errors.dateOfBirth}</p>}
       </div>
     </div>
   );

@@ -24,9 +24,9 @@ export interface StepProgressProps {
 export interface FormNavigationProps {
   currentStep: number;
   totalSteps: number;
-  onBack: () => void;
-  onNext: () => void;
-  onSubmit: () => void;
+  onBack?: () => void;
+  onNext: () => boolean;
+  onSubmit: () => boolean;
   isValid: boolean;
 }
 

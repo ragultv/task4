@@ -1,11 +1,18 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useSignupStore } from '../store/useSignupStore';
 
-const Step1Review: React.FC = () => {
+const Step4Review: React.FC = () => {
   const { formData, setCurrentStep } = useSignupStore();
+  const navigate = useNavigate();
 
   const handleEdit = (step: number) => {
     setCurrentStep(step);
+    // Navigate to the appropriate route based on the step
+    const path = step === 1 ? '/' :
+                step === 2 ? '/personal' :
+                step === 3 ? '/interests' : '/review';
+    navigate(path);
   };
 
   return (
@@ -65,9 +72,6 @@ const Step1Review: React.FC = () => {
                 <span className="ml-2 text-gray-400">None selected</span>
               )}
 
-              {!formData.interests.includes('Food') && (
-                <div className="text-red-500 text-xs mt-1">This field is required</div>
-              )}
             </div>
             <div>
               <span className="font-medium">Newsletter Subscription:</span>
@@ -80,4 +84,4 @@ const Step1Review: React.FC = () => {
   );
 };
 
-export default Step1Review;
+export default Step4Review;

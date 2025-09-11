@@ -15,7 +15,7 @@ const Step1Account: React.FC = () => {
           value={formData.email}
           onChange={(e) => updateFormData('email', e.target.value)}
           placeholder="you@example.com"
-          className={`w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+          className={`w-full p-3 border rounded-md  ${
             errors.email ? 'border-red-500' : 'border-gray-300'
           }`}
         />
@@ -29,7 +29,7 @@ const Step1Account: React.FC = () => {
           value={formData.password}
           onChange={(e) => updateFormData('password', e.target.value)}
           placeholder="••••••••"
-          className={`w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+          className={`w-full p-3 border rounded-md  ${
             errors.password ? 'border-red-500' : 'border-gray-300'
           }`}
         />
@@ -43,7 +43,7 @@ const Step1Account: React.FC = () => {
           value={formData.confirmPassword}
           onChange={(e) => updateFormData('confirmPassword', e.target.value)}
           placeholder="••••••••"
-          className={`w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+          className={`w-full p-3 border rounded-md  ${
             errors.confirmPassword ? 'border-red-500' : 'border-gray-300'
           }`}
         />

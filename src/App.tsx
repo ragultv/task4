@@ -9,9 +9,14 @@ import Step2Personal from './pages/Step2Personal';
 import Step3Preference from './pages/Step3Preference';
 import Step4Review from './pages/Step4Review';
 
-const FormLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { currentStep } = useSignupStore();
+const FormLayout: React.FC<{ children: React.ReactNode; step: number }> = ({ children, step }) => {
+  const { currentStep, setCurrentStep } = useSignupStore();
   const totalSteps = 4;
+  
+  // Keep the currentStep in sync with the route
+  React.useEffect(() => {
+    setCurrentStep(step);
+  }, [step, setCurrentStep]);
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
@@ -30,9 +35,16 @@ const App: React.FC = () => {
   const { currentStep, formData, nextStep, prevStep } = useSignupStore();
 
   const handleNext = () => {
-    if (validateStep(currentStep)) {
+    // Run validation to show errors
+    const isValid = validateStep(currentStep);
+    
+    // Only proceed if the current step is valid
+    if (isValid && currentStep < 4) {
       nextStep();
+      return true;
     }
+    
+    return false;
   };
 
   const { resetForm } = useSignupStore();
@@ -41,14 +53,16 @@ const App: React.FC = () => {
     if (validateStep(currentStep)) {
       console.log('Final form data:', formData);
       resetForm();
+      return true;
     }
+    return false;
   };
 
   return (
     <Router>
       <Routes>
         <Route path="/" element={
-          <FormLayout>
+          <FormLayout step={1}>
             <Step1Account />
             <FormNavigation
               currentStep={1}
@@ -62,7 +76,7 @@ const App: React.FC = () => {
         } />
         
         <Route path="/personal" element={
-          <FormLayout>
+          <FormLayout step={2}>
             <Step2Personal />
             <FormNavigation
               currentStep={2}
@@ -76,7 +90,7 @@ const App: React.FC = () => {
         } />
         
         <Route path="/interests" element={
-          <FormLayout>
+          <FormLayout step={3}>
             <Step3Preference />
             <FormNavigation
               currentStep={3}
@@ -90,7 +104,7 @@ const App: React.FC = () => {
         } />
         
         <Route path="/review" element={
-          <FormLayout>
+          <FormLayout step={4}>
             <Step4Review />
             <FormNavigation
               currentStep={4}
